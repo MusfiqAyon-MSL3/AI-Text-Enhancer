@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Enhancer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="logo-text">AI Text Enhancer</div>
+            </a>
+
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+
+            <div class="header-actions">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="themeSwitch">
+                        <input type="checkbox" id="themeSwitch">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <select class="language-selector" id="languageSelector">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="bn">বাংলা</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Enhance Your Text with AI</h1>
+            <p>Transform your writing with our powerful AI-powered text enhancement tool. Improve grammar, adjust tone,
+                enhance vocabulary, and more with just a few clicks.</p>
+            <button class="btn-primary" id="startButton">
+                <i class="fas fa-play"></i> Get Started
+            </button>
+        </section>
+
+        <section id="features" class="features-section">
+            <h2 class="section-title">Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-spell-check"></i>
+                    </div>
+                    <h3>Grammar Correction</h3>
+                    <p>Fix grammatical errors and spelling mistakes with advanced AI algorithms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comment-alt"></i>
+                    </div>
+                    <h3>Tone Adjustment</h3>
+                    <p>Change the tone of your text from casual to formal or professional to friendly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Vocabulary Enhancement</h3>
+                    <p>Replace basic words with more sophisticated alternatives to improve your writing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-compress-alt"></i>
+                    </div>
+                    <h3>Text Summarization</h3>
+                    <p>Get concise summaries of longer texts while maintaining the key information.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="app-container">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-edit"></i> Your Text</h2>
+                <textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
+
+                <h3 class="card-title"><i class="fas fa-sliders-h"></i> Enhancement Options</h3>
+                <div class="enhancement-options">
+                    <div class="option active" data-option="grammar">
+                        <i class="fas fa-spell-check"></i>
+                        <span>Grammar Correction</span>
+                    </div>
+                    <div class="option" data-option="tone">
+                        <i class="fas fa-comment-alt"></i>
+                        <span>Tone Adjustment</span>
+                    </div>
+                    <div class="option" data-option="vocabulary">
+                        <i class="fas fa-book"></i>
+                        <span>Vocabulary Enhancement</span>
+                    </div>
+                    <div class="option" data-option="summarize">
+                        <i class="fas fa-compress-alt"></i>
+                        <span>Summarization</span>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn-primary" id="enhanceBtn">
+                        <i class="fas fa-magic"></i> Enhance Text
+                    </button>
+                    <button class="btn-secondary" id="clearBtn">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-star"></i> Enhanced Text</h2>
+                <textarea id="outputText" readonly placeholder="Your enhanced text will appear here..."></textarea>
+
+                <div class="buttons">
+                    <button class="btn-accent" id="copyBtn">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <button class="btn-secondary" id="saveBtn">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button class="btn-outline" id="speakBtn">
+                        <i class="fas fa-volume-up"></i> Speak
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card history-panel">
+            <h2 class="card-title"><i class="fas fa-history"></i> History</h2>
+            <div id="historyList">
+                <div class="history-item">
+                    <div class="history-text">No history yet. Your enhanced texts will appear here.</div>
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="btn-secondary" id="clearHistoryBtn">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+            </div>
+        </div>
+
+        <section id="pricing" class="pricing-section">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/month</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Basic text enhancement</li>
+                        <li><i class="fas fa-check"></i> 10 enhancements per day</li>
+                        <li><i class="fas fa-check"></i> Grammar correction</li>
+                        <li><i class="fas fa-times"></i> Advanced features</li>
+                        <li><i class="fas fa-times"></i> Priority support</li>
+                    </ul>
+                    <button class="btn-outline">Current Plan</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Pro</h3>
+                    <div class="price">$9<span>/month</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> All Free features</li>
+                        <li><i class="fas fa-check"></i> Unlimited enhancements</li>
+                        <li><i class="fas fa-check"></i> All enhancement options</li>
+                        <li><i class="fas fa-check"></i> Advanced AI models</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                    </ul>
+                    <button class="btn-primary">Upgrade Now</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> All Pro features</li>
+                        <li><i class="fas fa-check"></i> Custom AI models</li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                        <li><i class="fas fa-check"></i> Dedicated support</li>
+                        <li><i class="fas fa-check"></i> Team management</li>
+                    </ul>
+                    <button class="btn-outline">Contact Sales</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2 class="section-title">About AI Text Enhancer</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>AI Text Enhancer is a powerful tool that uses advanced artificial intelligence to improve your
+                        writing. Whether you're a student, professional, or content creator, our tool helps you create
+                        polished, professional text in seconds.</p>
+                    <p>Our mission is to make high-quality writing accessible to everyone, regardless of their language
+                        skills or background.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">10,000+</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">500,000+</div>
+                            <div class="stat-label">Texts Enhanced</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">99%</div>
+                            <div class="stat-label">Satisfaction Rate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+        </section>
+
+        <div class="download-section">
+            <h2 class="section-title">Download Our App</h2>
+            <p>Get AI Text Enhancer on all your devices for a seamless experience</p>
+            <button class="btn-primary" id="downloadBtn">
+                <i class="fas fa-download"></i> Download App
+            </button>
+
+            <div class="download-options" id="downloadOptions">
+                <div class="download-btn" data-os="windows">
+                    <i class="fab fa-windows"></i>
+                    <span>Windows</span>
+                </div>
+                <div class="download-btn" data-os="mac">
+                    <i class="fab fa-apple"></i>
+                    <span>Mac OS</span>
+                </div>
+                <div class="download-btn" data-os="linux">
+                    <i class="fab fa-linux"></i>
+                    <span>Linux</span>
+                </div>
+                <div class="download-btn" data-os="android">
+                    <i class="fab fa-android"></i>
+                    <span>Android</span>
+                </div>
+                <div class="download-btn" data-os="ios">
+                    <i class="fab fa-apple"></i>
+                    <span>iOS</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Text Enhancer</span>
+                    </div>
+                    <p class="footer-description">
+                        Transform your writing with our powerful AI-powered text enhancement tool.
+                        Improve grammar, adjust tone, enhance vocabulary, and more.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="pages/help.html">Help Center</a></li>
+                        <li><a href="pages/faq.html">FAQs</a></li>
+                        <li><a href="pages/contact.html">Contact Us</a></li>
+                        <li><a href="pages/docs.html">Documentation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="pages/terms.html">Terms of Service</a></li>
+                        <li><a href="pages/cookies.html">Cookie Policy</a></li>
+                        <li><a href="pages/gdpr.html">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Text Enhancer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+    <script>
+        // EmailJS initialization
+        (function () {
+            emailjs.init("rct75Y75S_latK4KI");
+        })();
+    </script>
+</body>
+
+</html>
