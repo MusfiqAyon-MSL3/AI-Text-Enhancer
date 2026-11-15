@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextFlow AI — Open-Source Multi-Model AI Text Enhancement Suite</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Modern Lifecycle Shim: Gracefully redirect extension 'unload' listeners to 'pagehide' -->
+    <script>
+        (function() {
+            try {
+                var _origAEL = EventTarget.prototype.addEventListener;
+                EventTarget.prototype.addEventListener = function(type, listener, options) {
+                    if (type === 'unload') {
+                        return _origAEL.call(this, 'pagehide', listener, options);
+                    }
+                    return _origAEL.call(this, type, listener, options);
+                };
+                Object.defineProperty(window, 'onunload', {
+                    get: function() { return null; },
+                    set: function(fn) {
+                        if (typeof fn === 'function') {
+                            window.addEventListener('pagehide', fn);
+                        }
+                    },
+                    configurable: true
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Top Header & Navbar -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text-group">
+                    <div class="logo-text">
+                        <span>TextFlow</span> AI
+                        <span class="logo-badge">Open Source</span>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#workspace" class="nav-link">Studio</a>
+                <a href="#features" class="nav-link">Architecture</a>
+                <a href="#resources" class="nav-link">Resources</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="themeSwitch" title="Toggle Wine Red Dark / Crisp Slate Light Mode">
+                        <input type="checkbox" id="themeSwitch">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-pill-badge">
+                <span class="pulse-dot"></span>
+                <span>⚡ 100% Free &amp; Open-Source AI Writing Suite • Multi-LLM Gateway</span>
+            </div>
+
+            <h1>
+                Elevate Every Word with <br>
+                <span class="hero-gradient-text">Precision &amp; Fluency</span>
+            </h1>
+
+            <p>
+                Transform rough drafts, emails, research papers, and technical memos into polished prose.
+                Engineered with real-time tone calibration, bilingual English &amp; বাংলা mastery, and transparent visual diff inspection.
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="#workspace" class="btn-primary" id="startButton">
+                    <i class="fas fa-magic"></i> Launch AI Studio
+                </a>
+                <button type="button" class="btn-secondary" id="heroTrySampleBtn">
+                    <i class="fas fa-lightbulb"></i> Try Sample Text
+                </button>
+            </div>
+
+            <!-- Trust Metrics Row -->
+            <div class="trust-metrics-row">
+                <div class="trust-metric-item">
+                    <span class="trust-metric-number">Open Source</span>
+                    <span class="trust-metric-label">100% Client-Side Privacy</span>
+                </div>
+                <div class="trust-metric-item">
+                    <span class="trust-metric-number">&lt; 600ms</span>
+                    <span class="trust-metric-label">Ultra-Fast LPU Speed</span>
+                </div>
+                <div class="trust-metric-item">
+                    <span class="trust-metric-number">Dual Native</span>
+                    <span class="trust-metric-label">English &amp; বাংলা Precision</span>
+                </div>
+                <div class="trust-metric-item">
+                    <span class="trust-metric-number">Zero Friction</span>
+                    <span class="trust-metric-label">Cloud LPU + Local Engine</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Studio Workspace -->
+        <section id="workspace" style="scroll-margin-top: 90px;">
+            <!-- AI Provider & Model Gateway Toolbar -->
+            <div class="ai-control-bar">
+                <div class="ai-provider-group">
+                    <span class="provider-label"><i class="fas fa-microchip"></i> Engine:</span>
+                    <select id="aiProviderSelect" class="ai-select">
+                        <option value="groq" selected>⚡ Groq Cloud (Ultra-Fast LPU)</option>
+                        <option value="openrouter">🌐 OpenRouter (Multi-Model Hub)</option>
+                        <option value="opencode">💻 OpenCode Zen Gateway</option>
+                        <option value="offline">🛡️ Offline Rule Engine</option>
+                    </select>
+
+                    <select id="aiModelSelect" class="ai-select">
+                        <option value="openai/gpt-oss-120b">GPT-OSS 120B (High Quality - Default)</option>
+                        <option value="openai/gpt-oss-20b">GPT-OSS 20B (Ultra Fast LPU)</option>
+                        <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (Bangla &amp; Multilingual)</option>
+                        <option value="allam-2-7b">Allam 2 7B (Lightweight)</option>
+                    </select>
+
+                    <span id="providerStatusBadge" class="provider-status-badge">
+                        <i class="fas fa-check-circle"></i> Connected
+                    </span>
+                </div>
+
+                <div class="ai-toolbar-actions">
+                    <button type="button" class="btn-outline btn-sm" id="sampleTextBtn" title="Load sample draft to test">
+                        <i class="fas fa-lightbulb"></i> Load Sample
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Preset Chips -->
+            <div class="quick-prompts-bar">
+                <span class="quick-prompts-label"><i class="fas fa-bolt"></i> Quick Presets:</span>
+                <button type="button" class="quick-prompt-chip" data-preset="email">
+                    <i class="fas fa-envelope"></i> Executive Email
+                </button>
+                <button type="button" class="quick-prompt-chip" data-preset="bengali">
+                    <i class="fas fa-language"></i> বাংলা সংশোধন
+                </button>
+                <button type="button" class="quick-prompt-chip" data-preset="academic">
+                    <i class="fas fa-graduation-cap"></i> Academic Polish
+                </button>
+                <button type="button" class="quick-prompt-chip" data-preset="summary">
+                    <i class="fas fa-compress-alt"></i> Executive Brief
+                </button>
+            </div>
+
+            <!-- Studio Two-Column Grid -->
+            <div class="app-container">
+                <!-- Input Studio Card -->
+                <div class="card">
+                    <div class="output-header">
+                        <h2 class="card-title" style="margin-bottom:0;">
+                            <i class="fas fa-pen-nib" style="color:var(--primary);"></i> Source Draft
+                        </h2>
+                        <button type="button" class="btn-secondary btn-sm" id="pasteBtn" title="Paste from clipboard">
+                            <i class="fas fa-paste"></i> Paste
+                        </button>
+                    </div>
+
+                    <div class="textarea-wrapper">
+                        <textarea id="inputText" placeholder="Type or paste your text here (English, বাংলা, or any language)..."></textarea>
+                        <div class="stats-bar">
+                            <div class="stats-group">
+                                <span class="stat-item"><i class="fas fa-font"></i> Words: <b id="inputWords">0</b></span>
+                                <span class="stat-item"><i class="fas fa-keyboard"></i> Chars: <b id="inputChars">0</b></span>
+                                <span class="stat-item"><i class="fas fa-clock"></i> Read Time: <b id="inputReadTime">0s</b></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="card-title" style="margin-top: 1.25rem;">
+                        <i class="fas fa-magic" style="color:var(--primary);"></i> Enhancement Mode
+                    </h3>
+                    <div class="enhancement-options" id="enhancementOptionsGrid">
+                        <div class="option active" data-option="grammar">
+                            <i class="fas fa-spell-check"></i>
+                            <span>Grammar &amp; Spell</span>
+                        </div>
+                        <div class="option" data-option="tone">
+                            <i class="fas fa-palette"></i>
+                            <span>Tone Shift</span>
+                        </div>
+                        <div class="option" data-option="vocabulary">
+                            <i class="fas fa-gem"></i>
+                            <span>Vocabulary</span>
+                        </div>
+                        <div class="option" data-option="summarize">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                            <span>Summarize</span>
+                        </div>
+                        <div class="option" data-option="paraphrase">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Paraphrase</span>
+                        </div>
+                        <div class="option" data-option="concise">
+                            <i class="fas fa-cut"></i>
+                            <span>Make Concise</span>
+                        </div>
+                        <div class="option" data-option="expand">
+                            <i class="fas fa-expand-alt"></i>
+                            <span>Expand Idea</span>
+                        </div>
+                        <div class="option" data-option="translate">
+                            <i class="fas fa-globe"></i>
+                            <span>Translate</span>
+                        </div>
+                    </div>
+
+                    <!-- Sub-options for Tone -->
+                    <div class="sub-options-bar" id="toneSubBar" style="display: none;">
+                        <span class="sub-options-label"><i class="fas fa-sliders-h"></i> Target Tone:</span>
+                        <button type="button" class="sub-pill active" data-sub="professional">Professional</button>
+                        <button type="button" class="sub-pill" data-sub="academic">Academic</button>
+                        <button type="button" class="sub-pill" data-sub="persuasive">Persuasive</button>
+                        <button type="button" class="sub-pill" data-sub="confident">Confident</button>
+                        <button type="button" class="sub-pill" data-sub="casual">Casual</button>
+                        <button type="button" class="sub-pill" data-sub="friendly">Friendly</button>
+                    </div>
+
+                    <!-- Sub-options for Summarize -->
+                    <div class="sub-options-bar" id="summarizeSubBar" style="display: none;">
+                        <span class="sub-options-label"><i class="fas fa-list-ul"></i> Format:</span>
+                        <button type="button" class="sub-pill active" data-sub="executive">Executive Brief</button>
+                        <button type="button" class="sub-pill" data-sub="bullets">Key Bullets</button>
+                        <button type="button" class="sub-pill" data-sub="tldr">TL;DR (1 Sentence)</button>
+                    </div>
+
+                    <!-- Sub-options for Translate -->
+                    <div class="sub-options-bar" id="translateSubBar" style="display: none;">
+                        <span class="sub-options-label"><i class="fas fa-globe"></i> Target Language:</span>
+                        <select id="targetLanguageSelect" class="ai-select" style="padding: 5px 10px; font-size: 0.85rem;">
+                            <option value="bn" selected>Bengali (বাংলা)</option>
+                            <option value="en">English (US)</option>
+                            <option value="es">Spanish (Español)</option>
+                            <option value="fr">French (Français)</option>
+                            <option value="de">German (Deutsch)</option>
+                            <option value="ar">Arabic (العربية)</option>
+                            <option value="hi">Hindi (हिन्दी)</option>
+                            <option value="ja">Japanese (日本語)</option>
+                        </select>
+                    </div>
+
+                    <div class="buttons" style="margin-top: 1.5rem;">
+                        <button class="btn-primary" id="enhanceBtn" title="Enhance with AI (Ctrl + Enter)">
+                            <i class="fas fa-magic"></i> Enhance Text <kbd>Ctrl+Enter</kbd>
+                        </button>
+                        <button class="btn-secondary" id="clearBtn">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Studio Card -->
+                <div class="card">
+                    <div class="output-header">
+                        <h2 class="card-title" style="margin-bottom:0;">
+                            <i class="fas fa-sparkles" style="color:var(--primary);"></i> Enhanced Output
+                        </h2>
+                        <div class="view-tabs">
+                            <button type="button" class="view-tab active" id="viewTabFinal">
+                                <i class="fas fa-file-alt"></i> Final Text
+                            </button>
+                            <button type="button" class="view-tab" id="viewTabDiff">
+                                <i class="fas fa-exchange-alt"></i> Visual Diff
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="textarea-wrapper" id="finalViewWrapper">
+                        <textarea id="outputText" readonly placeholder="Your enhanced output will appear here in real-time..."></textarea>
+                    </div>
+                    <div id="diffViewContainer" class="diff-view" style="display: none;">
+                        <span style="color: var(--text-light); font-style: italic;">Visual diff of additions (green) and deletions (wine red) will be highlighted here...</span>
+                    </div>
+
+                    <div class="stats-bar">
+                        <div class="stats-group">
+                            <span class="stat-item"><i class="fas fa-font"></i> Words: <b id="outputWords">0</b></span>
+                            <span class="stat-item"><i class="fas fa-keyboard"></i> Chars: <b id="outputChars">0</b></span>
+                            <span class="stat-item"><i class="fas fa-chart-line"></i> Change: <b id="diffMetric">0%</b></span>
+                        </div>
+                    </div>
+
+                    <div class="buttons" style="margin-top: 1.5rem;">
+                        <button class="btn-primary" id="copyBtn" title="Copy to clipboard (Ctrl + Shift + C)">
+                            <i class="fas fa-copy"></i> Copy Text
+                        </button>
+                        <button class="btn-secondary" id="saveBtn" title="Download as text file">
+                            <i class="fas fa-download"></i> Export .txt
+                        </button>
+                        <button class="btn-outline" id="speakBtn" title="Listen to text spoken aloud">
+                            <i class="fas fa-volume-up"></i> Speak
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Panel -->
+            <div class="card history-panel">
+                <div class="output-header">
+                    <h2 class="card-title" style="margin-bottom:0;">
+                        <i class="fas fa-history" style="color:var(--primary);"></i> Enhancement History
+                    </h2>
+                    <div class="stats-group">
+                        <span class="stat-item">Saved Items: <b id="historyCount">0</b></span>
+                    </div>
+                </div>
+                
+                <div class="history-header-actions">
+                    <input type="text" id="historySearchInput" class="history-search-input" placeholder="Search saved enhancements by keyword or mode...">
+                    <button class="btn-secondary btn-sm" id="clearHistoryBtn">
+                        <i class="fas fa-trash"></i> Clear History
+                    </button>
+                </div>
+
+                <div id="historyList">
+                    <div class="history-item">
+                        <div class="history-text">No history yet. Your enhanced texts will appear here.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Bento Grid -->
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <span class="section-tag">Open Architecture</span>
+                <h2 class="section-title">Engineered for Transparency &amp; Speed</h2>
+                <p class="section-subtitle">A multi-engine writing assistant designed with client-side privacy, sub-second LPU speed, and zero tracking.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Sub-Second LPU Inference</h3>
+                    <p>Powered by Groq Cloud LPUs with response times under 600ms, eliminating editing latency and keeping you in creative flow.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3>Executive Tone Calibration</h3>
+                    <p>Shift seamlessly between Professional, Academic, Persuasive, and Casual styles with precise semantic preservation.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Dual Native English &amp; বাংলা</h3>
+                    <p>Native-level grammar, spelling, and tone polish for both English and Bengali, perfect for cross-border writing and research.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Transparent Visual Diff</h3>
+                    <p>Instant word-by-word visual diff highlighting exactly what was changed: green for additions, wine red for trims.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100% Client-Side Privacy</h3>
+                    <p>Your confidential drafts and prompts are processed securely with zero server-side logging, tracking, or training on your data.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Offline Resilience</h3>
+                    <p>If network connectivity drops or you prefer working offline, the built-in deterministic rule engine works without network.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verified Developer Resources Hub (Section Before Footer) -->
+        <section id="resources" class="about-section" style="margin-bottom: 2.5rem;">
+            <div class="section-header" style="margin-bottom: 1.5rem;">
+                <span class="section-tag">Developer &amp; Community Hub</span>
+                <h2 class="section-title">Open Source Ecosystem &amp; AI Engines</h2>
+                <p class="section-subtitle">Direct, verified access to official repositories, multi-provider platforms, and issue tracking.</p>
+            </div>
+
+            <div class="resources-grid">
+                <a href="https://github.com/MusfiqAyon-MSL3/AI-Text-Enhancer" target="_blank" rel="noopener noreferrer" class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon"><i class="fab fa-github"></i></div>
+                        <div>
+                            <h4>GitHub Repository</h4>
+                            <p>Official Source Code &amp; Documentation</p>
+                        </div>
+                    </div>
+                    <span class="resource-link-text">Browse Source <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer" class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="color: #f59e0b;"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h4>Groq Cloud Platform</h4>
+                            <p>Official LPU Inference Engine</p>
+                        </div>
+                    </div>
+                    <span class="resource-link-text">Explore Groq <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer" class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="color: #E11D48;"><i class="fas fa-globe"></i></div>
+                        <div>
+                            <h4>OpenRouter Hub</h4>
+                            <p>Access 100+ Leading Multi-LLMs</p>
+                        </div>
+                    </div>
+                    <span class="resource-link-text">Explore Models <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="https://musfiqayon.vercel.app/" target="_blank" rel="noopener noreferrer" class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="color: #3b82f6;"><i class="fas fa-user-astronaut"></i></div>
+                        <div>
+                            <h4>Musfiq Ayon Portfolio</h4>
+                            <p>Full-Stack Engineering &amp; UI/UX Works</p>
+                        </div>
+                    </div>
+                    <span class="resource-link-text">Visit Portfolio <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="https://linkedin.com/in/musfiq-ayon" target="_blank" rel="noopener noreferrer" class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="color: #0a66c2;"><i class="fab fa-linkedin"></i></div>
+                        <div>
+                            <h4>LinkedIn Network</h4>
+                            <p>Connect with the Lead Developer</p>
+                        </div>
+                    </div>
+                    <span class="resource-link-text">Connect on LinkedIn <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="https://github.com/MusfiqAyon-MSL3/AI-Text-Enhancer/issues" target="_blank" rel="noopener noreferrer" class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon" style="color: #10B981;"><i class="fas fa-bug"></i></div>
+                        <div>
+                            <h4>Issue &amp; Feature Tracker</h4>
+                            <p>Submit Bugs, Ideas &amp; Feedback</p>
+                        </div>
+                    </div>
+                    <span class="resource-link-text">Open Issue <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="section-tag">Open Source Vision</span>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1rem;">Human Intent, AI Precision</h2>
+                    <p>TextFlow AI bridges the gap between chaotic raw thoughts and crystal-clear communication. Whether you are drafting executive reports, writing academic abstracts, or translating across languages, this suite provides instant clarity.</p>
+                    <p>Built as an open-source, client-side application, your confidential drafts and API keys never touch any intermediary backend.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Free &amp; Open-Source</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">Zero</div>
+                            <div class="stat-label">Data Retention</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-bolt" style="color:var(--primary);"></i>
+                        <span>TextFlow AI</span>
+                    </div>
+                    <p class="footer-description">
+                        An open-source AI text enhancement suite designed for professionals, students, and engineers. Elevate grammar, calibrate tone, and polish vocabulary with sub-second LPU speed.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com/MusfiqAyon-MSL3" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/musfiq-ayon" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/musfiqayon10" target="_blank" rel="noopener noreferrer" class="social-link" title="Twitter/X"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/musfiq.ayon.10" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Product</h3>
+                    <ul class="footer-links">
+                        <li><a href="#workspace">AI Studio</a></li>
+                        <li><a href="#features">Architecture</a></li>
+                        <li><a href="#resources">Resources &amp; APIs</a></li>
+                        <li><a href="#about">About Vision</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Features</h3>
+                    <ul class="footer-links">
+                        <li><a href="#workspace">Tone Calibration</a></li>
+                        <li><a href="#workspace">Visual Diff Mode</a></li>
+                        <li><a href="#workspace">Dual English &amp; বাংলা</a></li>
+                        <li><a href="#workspace">Text-to-Speech</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading">Developer</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/MusfiqAyon-MSL3" target="_blank" rel="noopener noreferrer">Musfiq Ayon GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/musfiq-ayon" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+                        <li><a href="https://github.com/MusfiqAyon-MSL3/AI-Text-Enhancer" target="_blank" rel="noopener noreferrer">Project Repository</a></li>
+                        <li><a href="https://github.com/MusfiqAyon-MSL3/AI-Text-Enhancer/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 TextFlow AI by Musfiq Ayon. Open-Source under MIT License.</p>
+                <p>100% Free &amp; Open-Source • Built with <i class="fas fa-heart" style="color:var(--primary);"></i> for Effortless Writing.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
